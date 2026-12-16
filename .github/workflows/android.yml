@@ -1,0 +1,41 @@
+yaml
+name: Build Android app
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      EXPO_PUBLIC_TMDB_KEY: ${{ secrets.TMDB_KEY }}
+      EXPO_PUBLIC_OMDB_KEY: ${{ secrets.OMDB_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Check the key is set
+        run: test -n "$EXPO_PUBLIC_TMDB_KEY" || { echo "Add the TMDB_KEY secret first"; exit 1; }
+      - run: npm ci
+      - run: npx expo prebuild --platform android --no-install
+      - run: ./gradlew assembleRelease
+        working-directory: android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinema-android
+          path: android/app/build/outputs/apk/release/app-release.apk
+
+3. Click the green "Commit changes" button, then click it again in the small window.
+
+4. Open the Actions page:
+
+https://github.com/ahmadatatrah-alt/ahmad1979/actions
+
+The build starts by itself. A yellow circle means it's running; wait until it turns into a green ✅ or a red ❌.
+
+Green: click the run and download cinema-android at the bottom.
+Red: if you haven't added TMDB_KEY yet, add it here, then click Re-run jobs. Otherwise, send me a screenshot.
+
+Your repository is public, so anyone can see the code. Your key isn't in the uploaded files. To hide the code, go to Settings, scroll to the bottom, and choose Change visibility.
