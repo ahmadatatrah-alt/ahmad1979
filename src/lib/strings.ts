@@ -1,0 +1,36 @@
+export const strings = {
+  en: {
+    appName: 'Cinema', home: 'Home', search: 'Search', forYou: 'For You', favorites: 'Favorites',
+    trending: 'Trending this week', nowPlaying: 'Now in cinemas', upcoming: 'Coming soon',
+    onAir: 'Series airing now', topTv: 'Top rated series', similar: 'You may also like',
+    movie: 'Movie', tv: 'Series', searchHint: 'Search movies and series', noResults: 'No results',
+    noFavorites: 'No favorites yet. Open a title and tap the heart.',
+    needFavorites: 'Add a few favorites and your recommendations will appear here.',
+    addFavorite: 'Add to favorites', removeFavorite: 'Remove from favorites',
+    trailer: 'Trailer', noTrailer: 'No trailer available yet', openYoutube: 'Watch on YouTube',
+    story: 'Story', cast: 'Cast', ratings: 'Ratings', notRated: 'Not rated yet',
+    year: 'Year', releaseDate: 'Release date', firstAired: 'First aired', director: 'Director',
+    creator: 'Created by', genres: 'Genres', duration: 'Duration', minutes: 'min', seasons: 'Seasons',
+    error: 'Could not load. Check your internet connection.', retry: 'Try again', back: 'Back',
+    setup: 'Add your TMDB key to the .env file, then restart the app. See README.',
+    credit: 'This product uses the TMDB API but is not endorsed or certified by TMDB.',
+  },
+  ar: {
+    appName: 'سينما', home: 'الرئيسية', search: 'بحث', forYou: 'لك', favorites: 'المفضلة',
+    trending: 'الأكثر رواجًا هذا الأسبوع', nowPlaying: 'في دور العرض الآن', upcoming: 'قريبًا',
+    onAir: 'مسلسلات تُعرض حاليًا', topTv: 'أعلى المسلسلات تقييمًا', similar: 'قد يعجبك أيضًا',
+    movie: 'فيلم', tv: 'مسلسل', searchHint: 'ابحث عن فيلم أو مسلسل', noResults: 'لا توجد نتائج',
+    noFavorites: 'لا توجد مفضلة بعد. افتح عملًا واضغط على القلب.',
+    needFavorites: 'أضف بعض الأعمال إلى المفضلة لتظهر توصياتك هنا.',
+    addFavorite: 'أضف إلى المفضلة', removeFavorite: 'إزالة من المفضلة',
+    trailer: 'الإعلان الترويجي', noTrailer: 'لا يوجد إعلان ترويجي بعد', openYoutube: 'شاهد على يوتيوب',
+    story: 'القصة', cast: 'طاقم التمثيل', ratings: 'التقييمات', notRated: 'لا يوجد تقييم بعد',
+    year: 'سنة الإنتاج', releaseDate: 'تاريخ الإصدار', firstAired: 'تاريخ أول عرض', director: 'الإخراج',
+    creator: 'تأليف', genres: 'التصنيف', duration: 'المدة', minutes: 'دقيقة', seasons: 'عدد المواسم',
+    error: 'تعذر التحميل. تحقق من اتصالك بالإنترنت.', retry: 'حاول مرة أخرى', back: 'رجوع',
+    setup: 'أضف مفتاح TMDB في ملف .env ثم أعد تشغيل التطبيق. راجع ملف README.',
+    credit: 'This product uses the TMDB API but is not endorsed or certified by TMDB.',
+  },
+} as const;
+
+export type StringKey = keyof typeof strings.en;
