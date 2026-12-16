@@ -1,4 +1,4 @@
-yaml
+Build Android app
 name: Build Android app
 on:
   workflow_dispatch:
@@ -27,15 +27,3 @@ jobs:
           name: cinema-android
           path: android/app/build/outputs/apk/release/app-release.apk
 
-3. Click the green "Commit changes" button, then click it again in the small window.
-
-4. Open the Actions page:
-
-https://github.com/ahmadatatrah-alt/ahmad1979/actions
-
-The build starts by itself. A yellow circle means it's running; wait until it turns into a green ✅ or a red ❌.
-
-Green: click the run and download cinema-android at the bottom.
-Red: if you haven't added TMDB_KEY yet, add it here, then click Re-run jobs. Otherwise, send me a screenshot.
-
-Your repository is public, so anyone can see the code. Your key isn't in the uploaded files. To hide the code, go to Settings, scroll to the bottom, and choose Change visibility.
